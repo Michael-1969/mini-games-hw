@@ -10,8 +10,8 @@
 		<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 		<link rel="stylesheet" href="./css/main.css">
 
-		<link rel="icon" type="image/x-icon" href="./img/favicons/apple-touch-icon.svg">
-		<link rel="apple-touch-icon" sizes="180x180" href="./img/favicon/apple-touch-icon.png">
+		<link rel="icon" type="image/x-icon" href="./img/favicons/charmander.svg">
+		<link rel="apple-touch-icon" sizes="180x180" href="./img/favicon/charmander.png">
 		<script defer src="./js/index.bundle.js"></script>
 	</head>
 
@@ -474,10 +474,10 @@
 																<div class="card-mini__rules-of-game">
 																	<h2 class="card-mini__title">Переверни <span>текст</span></h2>
 																	<div class="card-mini__description">
-																		<p>Попробуй ввести текст, который будет перевернут.</p>
+																		<p>Попробуй перевернуть слово, которое будет придуманно.</p>
 																	</div>
 																</div>
-																<button type="button" class="button-action">
+																<button type="button" class="button-action" data-game="backwards">
 																	<span class="button-action__text">Играть!</span>
 																</button>
 															</div>
@@ -513,6 +513,37 @@
 																	</button>
 																	<h2 class="card-mini-game__title">Переверни текст</h2>
 																</div>
+																<div class="backwards">
+																	<h3 class="backwards__title">
+																		<span class="backwards__top">Компьютер придумывает слово.</span>
+																		<span class="backwards__bottom">Ваша задача написать слово задом наперед.</span>
+																	</h3>
+																	<div class="backwards__body">
+																		<fieldset class="backwards__word">
+																			<div class="backwards__display-word">
+																				<span class="backwards__word"></span>
+																			</div>
+																		</fieldset>
+																		<fieldset class="backwards__flip-over">
+																			<input
+																				id="backwards-play"
+																				name="word"
+																				type="text"
+																				inputmode="text"
+																				placeholder="?"
+																				class="backwards__input">
+
+																			<div class="backwards__result">
+																				<span class="backwards__text">Результат:</span>
+																				<span class="backwards__out-result"></span>
+																			</div>
+																		</fieldset>
+																		<div class="backwards__control">
+																			<button type="button" class="backwards__btn" data-test="verify">Проверить</button>
+																			<button type="button" class="backwards__btn" data-test="erase">Сбросить</button>
+																		</div>
+																	</div>
+																</div>
 															</div>
 														</div>
 													</article>
@@ -529,7 +560,7 @@
 																		<p>Сыграй в&#160;популярную игру против компьютера.</p>
 																	</div>
 																</div>
-																<button type="button" class="button-action">
+																<button type="button" class="button-action" data-game="draws">
 																	<span class="button-action__text">Играть!</span>
 																</button>
 															</div>
@@ -565,6 +596,48 @@
 																	</button>
 																	<h2 class="card-mini-game__title">Камень, ножницы, бумага</h2>
 																</div>
+																<div class="draws">
+																	<h3 class="draws__title">
+																		<span class="draws__top">Давай сыграем!!!</span>
+																		<span class="draws__bottom">Тебе надо <span>один</span> раз нажать на&#160;кнопку</span>
+																	</h3>
+																	<div class="draws__body">
+																		<div class="draws__carousel">
+																			<div class="draws__frame">
+																				<div class="draws__slider">
+																					<div class="draws__question">
+																						<span class="draws__name">Варианты компьютера</span>
+																					</div>
+																					<fieldset class="draws__answer-options">
+																						<legend class="draws__text">Мои варианты</legend>
+																						<label class="draws__option">
+																							<input type="radio" class="draws__radio" name="radioGroup" value="Камень">
+																							<span class="draws__help">Камень</span>
+																						</label>
+																						<label class="draws__option">
+																							<input type="radio" class="draws__radio" name="radioGroup" value="Ножницы" step="1">
+																							<span class="draws__help">Ножницы</span>
+																						</label>
+																						<label class="draws__option">
+																							<input type="radio" class="draws__radio" name="radioGroup" value="Бумага">
+																							<span class="draws__help">Бумага</span>
+																						</label>
+																					</fieldset>
+																					<fieldset class="draws__result">
+																						<span class="draws__text">Результат:</span>
+																						<span class="draws__out-result">0</span>
+																					</fieldset>
+																				</div>
+																			</div>
+																			<fieldset class="draws__control btn-count">
+																				<button type="button" class="btn-count__click btn-count__minus" aria-label="Decrease">&#8722;</button>
+																				<input type="number" class="btn-count__quantity" value="1" min="1" max="5">
+																				<button type="button" class="btn-count__click btn-count__plus" aria-label="Increase">&plus;</button>
+																				<button type="button" class="btn-count__play">Play</button>
+																			</fieldset>
+																		</div>
+																	</div>
+																</div>
 															</div>
 														</div>
 													</article>
@@ -581,7 +654,7 @@
 																		<p>Отвечай на&#160;вопросы викториныс вариантами ответов.</p>
 																	</div>
 																</div>
-																<button type="button" class="button-action">
+																<button type="button" class="button-action" data-game="quiz">
 																	<span class="button-action__text">Играть!</span>
 																</button>
 															</div>
@@ -617,6 +690,64 @@
 																	</button>
 																	<h2 class="card-mini-game__title">Простая викторина</h2>
 																</div>
+																<div class="quiz">
+																	<h3 class="quiz__title">
+																		<span class="quiz__top">У&#160;компьютера есть вопросы</span>
+																		<span class="quiz__bottom">
+																			Ваша задача выбрать правильный ответ из
+																			<span class="quiz__count-question">0</span>
+																			вариантов
+																		</span>
+																	</h3>
+																	<div class="quiz__body  slider-quiz">
+																		<div class="slider-quiz__carousel">
+																			<div class="slider-quiz__frame">
+																				<div class="slider-quiz__move-questions">
+																					<div class="slider-quiz__question">
+																						<span class="slider-quiz__name">Здесь будут вопросы</span>
+																					</div>
+																					<fieldset class="slider-quiz__answer-options">
+																						<legend class="slider-quiz__text">Варианты ответов</legend>
+																						<label class="slider-quiz__option">
+																							<input type="radio" class="slider-quiz__radio" name="radioGroup" checked>
+																							<span class="slider-quiz__help">Что-то</span>
+																						</label>
+																						<label class="slider-quiz__option">
+																							<input type="radio" class="slider-quiz__radio" name="radioGroup">
+																							<span class="slider-quiz__help">Что-то</span>
+																						</label>
+																						<label class="slider-quiz__option">
+																							<input type="radio" class="slider-quiz__radio" name="radioGroup">
+																							<span class="slider-quiz__help">Что-то</span>
+																						</label>
+																					</fieldset>
+																				</div>
+																			</div>
+																			<!-- <div class="slider-quiz__placemet"> -->
+																			<button type="button" class="slider-quiz__btn" data-test="prev-question">
+																				<span class="slider-quiz__btn-text">start</span>
+																			</button>
+																			<button type="button" class="slider-quiz__btn" data-test="next-question">
+																				<span class="slider-quiz__btn-text">Next</span>
+																			</button>
+																			<!-- </div> -->
+																		</div>
+																	</div>
+																	<fieldset class="quiz__result">
+																		<span class="quiz__text">Результат</span>
+																		<div class="quiz__out">
+																			<span class="quiz__correct-txt">Правильных: <span class="quiz__correct">0</span></span>
+																			<span class="quiz__correct-txt">Неправильных: <span class="quiz__no-correct">0</span></span>
+																		</div>
+																	</fieldset>
+																</div>
+
+																<!-- <div class="quiz__btn-placement">
+                <button type="button" id="btn-start" class="quiz__btn-start">
+                    <img class="quiz__arrow-up" src="./img/icons/arrow-up.svg" alt="arrow-up" class="quiz__img">
+                    <span class="quiz__hover">Начать заново</span>
+                </button>
+            </div> -->
 															</div>
 														</div>
 													</article>

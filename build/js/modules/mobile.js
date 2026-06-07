@@ -1,4 +1,6 @@
-
+import * as game4 from './backwards.js';
+import * as game5 from './quiz.js';
+import * as game6 from './draws.js';
 
 function isWebp() {
   // Проверка поддержки webp
@@ -181,7 +183,7 @@ function getRandomOperation(arr_date,arr_form)
    
     const min = +1;
     const max = +10;
-    let arr_expression = [];
+    let arr_expression = new Array();
     let userAttempt = "undefined";
     //распаковка массива по переменным spred
     const[btn_check,out,input] = [...arr_form];
@@ -222,6 +224,7 @@ function getRandomOperation(arr_date,arr_form)
      console.log(arr_expression);
 
      btn_check.addEventListener('click', (event) => {
+          event.preventDefault();
           userAttempt = Number(input.value);
           if(userAttempt === arr_expression[3])
               out.textContent = `Операция ${arr_expression[4]} выполнена верно`
@@ -333,6 +336,9 @@ function FlipCard()
             {
               case "guess-number" : GuessNumber(); break;
               case "simple-arithmetic": SimpleArithmetic(); break;
+              case 'backwards': game4.Backwards(); break;
+              case 'quiz': game5.Quiz(); break;
+              case 'draws': game6.Draws(); break;
               default: if(event.currentTarget.dataset.close  === 'close')
                       {
                           const inner = event.target.closest('.flip-card__inner'); 
