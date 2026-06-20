@@ -1,6 +1,7 @@
 import * as game4 from './backwards.js';
 import * as game5 from './quiz.js';
 import * as game6 from './draws.js';
+import * as game7 from './random-color.js';
 
 function isWebp() {
   // Проверка поддержки webp
@@ -339,6 +340,7 @@ function FlipCard()
               case 'backwards': game4.Backwards(); break;
               case 'quiz': game5.Quiz(); break;
               case 'draws': game6.Draws(); break;
+              case 'random-color': game7.SetColor(); break;
               default: if(event.currentTarget.dataset.close  === 'close')
                       {
                           const inner = event.target.closest('.flip-card__inner'); 
